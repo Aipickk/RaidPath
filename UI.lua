@@ -39,7 +39,7 @@ local ICON_OK = "Interface\\RaidFrame\\ReadyCheck-Ready"
 local ICON_NO = "Interface\\RaidFrame\\ReadyCheck-NotReady"
 local ICON_WAIT = "Interface\\RaidFrame\\ReadyCheck-Waiting"
 
-local frame, rail, scroll, child, thumb
+local frame, rail, scroll, child, thumb, textLayer
 local railButtons = {}
 local page = "barrow"
 
@@ -142,8 +142,10 @@ local function ReleaseAll()
     end
 end
 
+-- Page texts live on a layer above the cards, so the card backgrounds
+-- don't dim them.
 local function NewLine()
-    return NewText(child, 12, C.text)
+    return NewText(textLayer, 12, C.text)
 end
 
 local function NewCard()
@@ -331,13 +333,18 @@ end
 local function Pill(text, x, w, on, onClick, tip)
     local b = Acquire("pill", NewPill)
     b:SetPoint("TOPLEFT", child, "TOPLEFT", x, -Y)
-    b:SetWidth(w)
+    if w ~= "auto" then
+        b:SetWidth(w)
+    end
     b.on = on
     b.tip = tip
     Backdrop(b, on and { C.mint[1], C.mint[2], C.mint[3], 0.22 } or { 0, 0, 0, 0.25 },
         on and C.border or C.cardBorder)
     b.label:SetText(text)
     b.label:SetTextColor(unpack(on and C.silver or C.text))
+    if w == "auto" then
+        b:SetWidth(math.ceil(b.label:GetStringWidth()) + 24)
+    end
     b:SetScript("OnClick", onClick)
     return b
 end
@@ -470,7 +477,7 @@ local function BroochCard()
     Check(b.quest or b.brooch, string.format(L["STEP_QUEST"], ns.ZoneName("winterspring")))
     local repText
     if name then
-        repText = string.format(L["STEP_REP"], name, ns.StandingLabel(ns.WATCHERS_HONORED),
+        repText = string.format(L["STEP_REP"], ns.StandingLabel(ns.WATCHERS_HONORED), name,
             ns.StandingLabel(standing), cur, size)
     else
         repText = string.format(L["STEP_REP_UNKNOWN"], ns.ZoneName("winterspring"))
@@ -651,12 +658,12 @@ local function PrepPage()
     local x = PAD
     for _, r in ipairs(ns.ROLES) do
         local label = L["ROLE_" .. r]
-        local w = 100
-        Pill(label, x, w, r == role, function()
+        local b = Pill(label, x, "auto", r == role, function()
             ns.charDB.role = r
             ns.RefreshUI()
         end)
-        x = x + w + 6
+        b:SetWidth(math.max(90, b:GetWidth()))
+        x = x + b:GetWidth() + 6
     end
     Y = Y + 30
     Line(L["RAID_LABEL"], 11, C.muted, { gap = 4 })
@@ -672,12 +679,14 @@ local function PrepPage()
                 label = ns.RaidName(raid)
             end
         end
-        local w = key == "all" and 70 or 150
-        Pill(label, x, w, key == raidKey, function()
+        local b = Pill(label, x, "auto", key == raidKey, function()
             ns.charDB.prepRaid = key
             ns.RefreshUI()
         end)
-        x = x + w + 6
+        if key == "all" then
+            b:SetWidth(math.max(70, b:GetWidth()))
+        end
+        x = x + b:GetWidth() + 6
     end
     Y = Y + 32
     EndCard()
@@ -905,7 +914,7 @@ local function RailButton(key, labelText, subText, raid, index)
     b.bar:SetWidth(3)
     b.label = NewText(b, 13, C.text, true)
     b.label:SetPoint("TOPLEFT", 12, -7)
-    b.label:SetPoint("RIGHT", -34, 0)
+    b.label:SetWidth(RAIL_W - 16 - 12 - 38)
     b.label:SetWordWrap(false)
     b.label:SetText(labelText)
     b.sub = NewText(b, 10, C.muted)
@@ -1013,6 +1022,9 @@ function ns.CreateUI()
     child = CreateFrame("Frame", nil, scroll)
     child:SetSize(CONTENT_W, 10)
     scroll:SetScrollChild(child)
+    textLayer = CreateFrame("Frame", nil, child)
+    textLayer:SetAllPoints(child)
+    textLayer:SetFrameLevel(child:GetFrameLevel() + 5)
     scroll:SetScript("OnMouseWheel", function(self, delta)
         local max = math.max(0, child:GetHeight() - self:GetHeight())
         self:SetVerticalScroll(math.max(0, math.min(max, self:GetVerticalScroll() - delta * 50)))
