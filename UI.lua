@@ -582,8 +582,10 @@ local function TaldramirCard()
         Check(st.done[i] and true or (isNext and "wait" or nil), text, { gap = step.vessels and 4 or 5 })
         if step.vessels and not st.done[i] then
             for _, v in ipairs(t.vessels) do
-                local sub = L["PROF_" .. v.prof] .. " - " .. ns.ItemName(v.reagent) .. " (" .. L["PLACE_" .. v.place] .. ")"
-                local row = ItemRow(v.item, PAD + 22, CONTENT_W - PAD * 2 - 22, sub)
+                local place = L["PLACE_" .. v.place]
+                local sub = L["PROF_" .. v.prof] .. " - " .. place
+                local tip = { string.format(L["TALD_RARE"], ns.ItemName(v.reagent), place) }
+                local row = ItemRow(v.item, PAD + 22, CONTENT_W - PAD * 2 - 22, sub, tip)
                 row.icon:SetDesaturated(not ns.Owned(v.item))
                 Y = Y + 22
             end
