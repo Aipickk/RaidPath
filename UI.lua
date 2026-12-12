@@ -483,12 +483,23 @@ local function BroochCard()
         repText = string.format(L["STEP_REP_UNKNOWN"], ns.ZoneName("winterspring"))
     end
     Check(b.honored or b.brooch, repText)
-    Check(b.filigree or b.brooch, string.format(L["STEP_FILIGREE"], ns.ItemName(ns.ITEMS.FILIGREE)))
+    Check(b.filigree or b.forge or b.brooch, string.format(L["STEP_FILIGREE"], ns.ItemName(ns.ITEMS.FILIGREE)))
+    Check(b.forge or b.brooch, string.format(L["STEP_FORGE"], ns.ZoneName("winterspring")), { gap = 4 })
+    if not (b.forge or b.brooch) then
+        for _, r in ipairs(ns.BROOCH_REAGENTS) do
+            local have = ns.Count(r.item, true)
+            local row = ItemRow(r.item, PAD + 22, CONTENT_W - PAD * 2 - 22, string.format("%d / %d", math.min(have, r.n), r.n))
+            row.check:SetShown(have >= r.n)
+            row.icon:SetDesaturated(have < r.n)
+            Y = Y + 22
+        end
+        Gap(6)
+    end
     Check(b.brooch, string.format(L["STEP_BROOCH"], ns.ItemName(ns.ITEMS.BROOCH)), { gap = 8 })
     Line(L["BROOCH_NOTE"], 10, C.muted, { gap = 2 })
     local owls = ns.Count(ns.ITEMS.OWL, true)
     if owls > 0 then
-        Line(string.format(L["OWL_HAVE"], owls, ns.ItemName(ns.ITEMS.OWL)), 11, C.mint, { gap = 2 })
+        Line(string.format(L["OWL_HAVE"], owls, ns.ItemName(ns.ITEMS.OWL), owls * ns.OWL_REP), 11, C.mint, { gap = 2 })
     end
     EndCard()
 end
@@ -526,6 +537,65 @@ local function OnyxiaCard()
     EndCard()
 end
 
+local function TaldramirCard()
+    local t = ns.TALDRAMIR
+    local st = ns.TaldramirState()
+    BeginCard(C.moon)
+    Line(string.format(L["TALD_TITLE"], ns.ItemName(t.staff)), 15, C.silver, { title = true, gap = 2 })
+    if ns.Owned(t.staff) then
+        Check(true, L["TALD_DONE"], { color = C.ok })
+        EndCard()
+        return
+    end
+    Line(L["TALD_INTRO"], 11, C.muted, { gap = 8 })
+    if not st.eligible then
+        Line(L["TALD_NOT_FOR_YOU"], 12, C.text, { gap = 2 })
+        EndCard()
+        return
+    end
+    local names = {
+        TWISTED = ns.ItemName(t.twisted), SEED = ns.ItemName(t.seed), NOTES = ns.ItemName(t.notes),
+        BOUGH = ns.ItemName(t.bough), HOPE = ns.ItemName(t.hope), STAFF = ns.ItemName(t.staff),
+    }
+    for i, step in ipairs(t.steps) do
+        local text = L[step.key]
+        if step.key == "TALD_TWISTED" then
+            text = string.format(text, names.TWISTED)
+        elseif step.key == "TALD_SEED" then
+            text = string.format(text, ns.ZoneName("hyjal"), names.SEED)
+        elseif step.key == "TALD_DEAL" then
+            text = string.format(text, names.NOTES)
+        elseif step.key == "TALD_BOUGH" then
+            text = string.format(text, names.BOUGH)
+        elseif step.key == "TALD_VESSELS" then
+            text = string.format(text, st.vessels, #t.vessels)
+        elseif step.key == "TALD_RITUAL" then
+            text = string.format(text, names.HOPE)
+        elseif step.key == "TALD_WILDKING" then
+            text = string.format(text, names.HOPE, names.STAFF)
+        end
+        if step.unconfirmed then
+            text = text .. "  " .. Hex(C.muted) .. L["UNCONFIRMED"] .. "|r"
+        end
+        if i == st.nextIndex then
+            text = Hex(C.mint) .. L["NEXT"] .. "|r " .. text
+        end
+        Check(st.done[i] and true or (i == st.nextIndex and "wait" or nil), text, { gap = step.vessels and 4 or 5 })
+        if step.vessels and not st.done[i] then
+            for _, v in ipairs(t.vessels) do
+                local sub = L["PROF_" .. v.prof] .. " - " .. ns.ItemName(v.reagent) .. " (" .. L["PLACE_" .. v.place] .. ")"
+                local row = ItemRow(v.item, PAD + 22, CONTENT_W - PAD * 2 - 22, sub)
+                row.icon:SetDesaturated(not ns.Owned(v.item))
+                Y = Y + 22
+            end
+            Gap(6)
+        end
+    end
+    Gap(2)
+    Line(L["TALD_NOTE"], 10, C.muted, { gap = 2 })
+    EndCard()
+end
+
 local function PrepCard(raid)
     BeginCard(C.mint)
     Line(L["PREP_TITLE"], 15, C.silver, { title = true, gap = 4 })
@@ -544,6 +614,15 @@ local function PrepCard(raid)
             for i, id in ipairs(ns.NATURE_FLASKS) do
                 local col = (i - 1) % 2
                 ItemRow(id, PAD + col * (w + 10), w, string.format("x%d", ns.Count(id, true)))
+                if col == 1 then
+                    Y = Y + 22
+                end
+            end
+            Gap(4)
+            Line(L["PREP_NATURE_RECIPES"], 11, C.muted, { gap = 4 })
+            for i, id in ipairs(ns.NATURE_RECIPES) do
+                local col = (i - 1) % 2
+                ItemRow(id, PAD + col * (w + 10), w, L["SOURCE_UNKNOWN"])
                 if col == 1 then
                     Y = Y + 22
                 end
@@ -628,6 +707,9 @@ local function RaidPage(raid)
         Check(true, L["ACCESS_NONE"], { color = C.text })
         Line(string.format(L["HYJAL_TIP"], ns.ZoneName("hyjal")), 11, C.muted, { gap = 2 })
         EndCard()
+    end
+    if raid.legendary == "taldramir" then
+        TaldramirCard()
     end
     PrepCard(raid)
     LootSection(raid)

@@ -203,10 +203,46 @@ function ns.BroochState()
     s.gemstone = ns.Count(ns.ITEMS.GEMSTONE, true) > 0
     s.quest = ns.QuestDone(ns.QUEST_SECRET)
     s.filigree = ns.Count(ns.ITEMS.FILIGREE, true) > 0
+    s.forge = ns.QuestDone(ns.QUEST_FORGE)
     local _, standing = ns.WatchersInfo()
     s.standing = standing
     s.honored = standing >= ns.WATCHERS_HONORED
     return s
+end
+
+-- Taldramir progress: each step is done when its own sign is seen or a
+-- later step is done (quest items are consumed along the way).
+function ns.TaldramirState()
+    local t = ns.TALDRAMIR
+    local vessels = 0
+    for _, v in ipairs(t.vessels) do
+        if ns.Owned(v.item) then
+            vessels = vessels + 1
+        end
+    end
+    local done, later = {}, false
+    for i = #t.steps, 1, -1 do
+        local step = t.steps[i]
+        local own = false
+        if step.quest then
+            own = ns.QuestDone(step.quest)
+        elseif step.item then
+            own = ns.Owned(step.item)
+        elseif step.vessels then
+            own = vessels >= #t.vessels
+        end
+        later = later or own
+        done[i] = later
+    end
+    local nextIndex
+    for i = 1, #t.steps do
+        if not done[i] then
+            nextIndex = i
+            break
+        end
+    end
+    return { done = done, nextIndex = nextIndex, vessels = vessels,
+        eligible = t.classes[ns.PlayerClass()] and true or false }
 end
 
 function ns.OnyxiaState()

@@ -6,7 +6,8 @@ local _, ns = ...
 -- Sources (Wowhead WoW: Forever, checked 11 December 2026):
 --   Barrow Deeps Rewards Guide, Hyjal Summit Rewards Guide,
 --   Onyxia's Lair Overview, Onyxia's Lair Attunement Guide,
---   The Watchers Reputation Guide.
+--   The Watchers Reputation Guide; quest 96266 and the Taldramir
+--   walkthrough checked 12 December 2026.
 --
 -- Item names are never written here: the game gives them from the item
 -- numbers, in the player's language. Raid and zone names come from
@@ -27,7 +28,17 @@ ns.ITEMS = {
     SEAL = 12344,              -- Seal of Ascension (Upper Blackrock Spire door)
 }
 
-ns.QUEST_SECRET = 96265        -- Secret of the Barrow Deeps
+ns.QUEST_SECRET = 96265        -- Secret of the Barrow Deeps (1/2): hand in the gemstone
+ns.QUEST_FORGE = 96266         -- Secret of the Barrow Deeps (2/2): reagents to forge the key
+
+-- Reagents Thera Duskwhisper asks for in quest 96266.
+ns.BROOCH_REAGENTS = {
+    { item = 12360, n = 2 },   -- Arcanite Bar
+    { item = 16203, n = 1 },   -- Greater Eternal Essence
+    { item = 277153, n = 1 },  -- Intricate Filigree
+}
+
+ns.OWL_REP = 1500              -- quest 97267: Watchers reputation per statuette
 
 -- Zones, as area numbers (C_Map.GetAreaInfo), with fallbacks.
 ns.ZONES = {
@@ -146,6 +157,7 @@ ns.RAIDS = {
             { boss = "The Wild King", loot = { 278477, 280213, 279026, 279025, 279024 } },
         },
         prep = { "NATURE_FLASKS" },
+        legendary = "taldramir",
     },
     {
         key = "onyxia",
@@ -172,3 +184,43 @@ ns.WATCHERS_REWARDS = {
 }
 
 ns.WATCHERS_TOTAL = { [4] = 0, [5] = 3000, [6] = 9000, [7] = 21000, [8] = 42000 }
+
+----------------------------------------------------------------------
+-- Taldramir, the Whispering Wood (healer legendary, Hyjal Summit).
+-- Source: Wowhead "Taldramir, the Whispering Wood: Healer Legendary
+-- Walkthrough" (updated 11 December 2026). Steps marked `unconfirmed`
+-- come from datamining and have not been done in game yet.
+----------------------------------------------------------------------
+
+ns.TALDRAMIR = {
+    classes = { PRIEST = true, SHAMAN = true, DRUID = true },
+    staff = 266153,            -- Taldramir, the Whispering Wood
+    twisted = 266151,          -- Twisted Bough of the World Tree (Nythus the Dreambound)
+    bough = 266152,            -- Bough of the World Tree
+    hope = 271789,             -- Nordrassil's Hope
+    seed = 266217,             -- Seed of the World Tree
+    notes = 267309,            -- Elaren's Ritual Notes
+    steps = {
+        { key = "TALD_TWISTED", item = 266151 },
+        { key = "TALD_SEED", quest = 94859 },
+        { key = "TALD_COMMUNE", quest = 94874 },
+        { key = "TALD_BOOK", quest = 95013 },
+        { key = "TALD_DEAL", quest = 95249 },
+        { key = "TALD_BOUGH", item = 266152 },
+        { key = "TALD_VESSELS", vessels = true },
+        { key = "TALD_LEAVES", quest = 94915 },
+        { key = "TALD_ARCHIMONDE", unconfirmed = true },
+        { key = "TALD_RITUAL", item = 271789, unconfirmed = true },
+        { key = "TALD_WILDKING", item = 266153, unconfirmed = true },
+    },
+    -- The six vessels for Elaren Stargrove: one per crafting profession
+    -- (skill 300), each with a rare reagent from a dungeon.
+    vessels = {
+        { item = 266144, prof = "ALCHEMY", reagent = 266138, place = "BLACKMAW" },        -- Blessed Moonwell Water
+        { item = 266145, prof = "BLACKSMITHING", reagent = 266139, place = "BRD" },       -- Dark Iron Brazier
+        { item = 266146, prof = "ENCHANTING", reagent = 266140, place = "SCHOLO" },       -- Wisplight Lantern
+        { item = 266147, prof = "ENGINEERING", reagent = 266141, place = "SHAPER" },      -- Moongazer's Lens
+        { item = 266149, prof = "LEATHERWORKING", reagent = 266142, place = "UBRS" },     -- Drums of Glory
+        { item = 266150, prof = "TAILORING", reagent = 266143, place = "ST" },            -- Shroud of Stars
+    },
+}
