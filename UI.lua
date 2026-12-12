@@ -549,9 +549,7 @@ local function TaldramirCard()
     end
     Line(L["TALD_INTRO"], 11, C.muted, { gap = 8 })
     if not st.eligible then
-        Line(L["TALD_NOT_FOR_YOU"], 12, C.text, { gap = 2 })
-        EndCard()
-        return
+        Line(L["TALD_NOT_FOR_YOU"], 12, C.text, { gap = 8 })
     end
     local names = {
         TWISTED = ns.ItemName(t.twisted), SEED = ns.ItemName(t.seed), NOTES = ns.ItemName(t.notes),
@@ -577,10 +575,11 @@ local function TaldramirCard()
         if step.unconfirmed then
             text = text .. "  " .. Hex(C.muted) .. L["UNCONFIRMED"] .. "|r"
         end
-        if i == st.nextIndex then
+        local isNext = st.eligible and i == st.nextIndex
+        if isNext then
             text = Hex(C.mint) .. L["NEXT"] .. "|r " .. text
         end
-        Check(st.done[i] and true or (i == st.nextIndex and "wait" or nil), text, { gap = step.vessels and 4 or 5 })
+        Check(st.done[i] and true or (isNext and "wait" or nil), text, { gap = step.vessels and 4 or 5 })
         if step.vessels and not st.done[i] then
             for _, v in ipairs(t.vessels) do
                 local sub = L["PROF_" .. v.prof] .. " - " .. ns.ItemName(v.reagent) .. " (" .. L["PLACE_" .. v.place] .. ")"

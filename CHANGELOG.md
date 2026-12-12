@@ -5,13 +5,13 @@
 English:
 - Brooch of the Wardens: new step, the second part of Secret of the Barrow Deeps. Bring 2 Arcanite Bars, a Greater Eternal Essence and the Intricate Filigree to Thera Duskwhisper, with what you already have.
 - Unsullied Owl Statuette: the Watchers reputation is now shown (1,500 per statuette).
-- New Taldramir card on the Hyjal Summit page: the healer legendary step by step, with the six vessels, their profession and rare reagent.
+- New Taldramir card on the Hyjal Summit page: the healer legendary step by step, with the six vessels, their profession and rare reagent. Every class sees it: crafters can make the vessels for their healers.
 - Preparation: the four Natural Flask recipes are listed (no known source yet).
 
 Français :
 - Broche des Gardiens : nouvelle étape, la deuxième partie de Secret of the Barrow Deeps. Apporter 2 barres d'arcanite, une essence éternelle supérieure et le filigrane à Thera Duskwhisper, avec ce que tu as déjà.
 - Unsullied Owl Statuette : la réputation auprès des Guetteurs est maintenant indiquée (1 500 par statuette).
-- Nouvelle carte Taldramir sur la page du Sommet d'Hyjal : la légendaire des soigneurs pas à pas, avec les six réceptacles, leur métier et leur composant rare.
+- Nouvelle carte Taldramir sur la page du Sommet d'Hyjal : la légendaire des soigneurs pas à pas, avec les six réceptacles, leur métier et leur composant rare. Toutes les classes la voient : les artisans peuvent fabriquer les réceptacles pour leurs soigneurs.
 - Préparation : les recettes des quatre flacons naturels sont listées (pas encore de source connue).
 
 ## 1.0.0 (2026-12-11)
