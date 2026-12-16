@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 (2026-12-16)
+
+English:
+- Hyjal Summit: the quest The Wild King Must Die now gives a reward (Blizzard hotfixes of 15 December 2026). The Access card shows whether you have done it and reminds you that if you finished it before the fix, Rix Xizzix, the Lost and Found vendor in Booty Bay, has your reward.
+
+Français :
+- Sommet d'Hyjal : la quête The Wild King Must Die donne maintenant une récompense (correctifs Blizzard du 15 décembre 2026). La carte Accès indique si tu l'as faite et rappelle que, si tu l'as finie avant le correctif, Rix Xizzix, le vendeur des objets trouvés à Baie-du-Butin, a ta récompense.
+
 ## 1.1.0 (2026-12-12)
 
 English:

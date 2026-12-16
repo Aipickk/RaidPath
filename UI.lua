@@ -707,6 +707,12 @@ local function RaidPage(raid)
         Line(L["ACCESS_NONE_TITLE"], 15, C.silver, { title = true, gap = 4 })
         Check(true, L["ACCESS_NONE"], { color = C.text })
         Line(string.format(L["HYJAL_TIP"], ns.ZoneName("hyjal")), 11, C.muted, { gap = 2 })
+        if raid.key == "hyjal" then
+            Gap(4)
+            local done = ns.QuestDone(ns.QUEST_WILDKING)
+            Check(done, L["WILDKING_QUEST"], { color = C.text })
+            Line(string.format(L["WILDKING_REWARD"], ns.ZoneName("bootybay")), 11, C.muted, { gap = 2 })
+        end
         EndCard()
     end
     if raid.legendary == "taldramir" then

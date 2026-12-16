@@ -58,6 +58,8 @@ L["DUNGEON_UBRS"] = "Upper Blackrock Spire"
 L["ACCESS_NONE_TITLE"] = "Access"
 L["ACCESS_NONE"] = "No attunement: any level 60 character can enter."
 L["HYJAL_TIP"] = "Tip: learn both flight paths of %s before raid night, the summit is a long walk."
+L["WILDKING_QUEST"] = "Quest The Wild King Must Die: kill the Wild King (it now gives a reward)"
+L["WILDKING_REWARD"] = "Finished it before 15 December 2026? Your reward waits at Rix Xizzix, the Lost and Found vendor in %s."
 
 -- Preparation
 L["PREP_TITLE"] = "Preparation"

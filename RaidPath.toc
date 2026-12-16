@@ -4,7 +4,7 @@
 ## Notes: Access, preparation and loot for the WoW Forever raids: Brooch of the Wardens, Onyxia attunement, shopping list, lockouts.
 ## Notes-frFR: Accès, préparation et butin des raids de WoW Forever : Broche des Gardiens, harmonisation d'Onyxia, liste de courses, verrouillages.
 ## Author: Aipickk
-## Version: 1.1.0
+## Version: 1.1.1
 ## Category: Dungeons & Raids
 ## Category-frFR: Donjons et raids
 ## IconTexture: Interface\AddOns\RaidPath\Media\Logo

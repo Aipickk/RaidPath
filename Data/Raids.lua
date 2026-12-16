@@ -40,6 +40,11 @@ ns.BROOCH_REAGENTS = {
 
 ns.OWL_REP = 1500              -- quest 97267: Watchers reputation per statuette
 
+-- The Wild King Must Die (Hyjal Summit, kill the Wild King). Blizzard added
+-- its reward in the hotfixes of 15 December 2026; players who finished it
+-- before get the reward from Rix Xizzix (Lost and Found) in Booty Bay.
+ns.QUEST_WILDKING = 99602
+
 -- Zones, as area numbers (C_Map.GetAreaInfo), with fallbacks.
 ns.ZONES = {
     hyjal = { area = 616, en = "Mount Hyjal", fr = "Mont Hyjal" },
@@ -47,6 +52,7 @@ ns.ZONES = {
     dustwallow = { area = 15, en = "Dustwallow Marsh", fr = "Marécage d'Âprefange" },
     burning = { area = 46, en = "Burning Steppes", fr = "Steppes ardentes" },
     badlands = { area = 3, en = "Badlands", fr = "Terres ingrates" },
+    bootybay = { area = 35, en = "Booty Bay", fr = "Baie-du-Butin" },
 }
 
 ----------------------------------------------------------------------

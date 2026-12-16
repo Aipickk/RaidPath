@@ -59,6 +59,8 @@ L["DUNGEON_UBRS"] = "Pic Rochenoire supérieur"
 L["ACCESS_NONE_TITLE"] = "Accès"
 L["ACCESS_NONE"] = "Aucune harmonisation : tout personnage de niveau 60 peut entrer."
 L["HYJAL_TIP"] = "Conseil : prends les deux points de vol de la zone %s avant le soir du raid, la montée au sommet est longue à pied."
+L["WILDKING_QUEST"] = "Quête The Wild King Must Die : vaincre The Wild King (elle donne maintenant une récompense)"
+L["WILDKING_REWARD"] = "Finie avant le 15 décembre 2026 ? Ta récompense t'attend chez Rix Xizzix, le vendeur des objets trouvés à %s."
 
 -- Préparation
 L["PREP_TITLE"] = "Préparation"
