@@ -61,6 +61,7 @@ L["ACCESS_NONE"] = "Aucune harmonisation : tout personnage de niveau 60 peut ent
 L["HYJAL_TIP"] = "Conseil : prends les deux points de vol de la zone %s avant le soir du raid, la montée au sommet est longue à pied."
 L["WILDKING_QUEST"] = "Quête The Wild King Must Die : vaincre The Wild King (elle donne maintenant une récompense)"
 L["WILDKING_REWARD"] = "Finie avant le 15 décembre 2026 ? Ta récompense t'attend chez Rix Xizzix, le vendeur des objets trouvés à %s."
+L["WILDKING_BAG"] = "Récompense : %s, un sac de 22 places."
 
 -- Préparation
 L["PREP_TITLE"] = "Préparation"
@@ -124,7 +125,7 @@ L["ALERT_SHARD"] = "Nouveau fragment de la Broche des Gardiens : %d / %d."
 L["ALERT_BROOCH"] = "Broche des Gardiens obtenue : la porte de la prison de Vord'anaar t'est ouverte !"
 L["REMINDER_MISSING"] = "Rappel de raid : il manque %d consommables de ta liste (%d objets). Tape /cheminraid liste pour les voir."
 L["RESET_DONE"] = "Position de la fenêtre réinitialisée."
-L["HELP"] = "Commandes : /cheminraid ou /raidpath (afficher ou cacher), /cheminraid liste (ce qui manque, dans le chat), /cheminraid reset (replacer la fenêtre), /cheminraid minicarte (afficher ou cacher le bouton de la minicarte)."
+L["HELP"] = "Commandes : /cheminraid ou /raidpath (afficher ou cacher), /cheminraid liste (ce qui manque, dans le chat), /cheminraid reset (replacer la fenêtre), /cheminraid minicarte (afficher ou cacher le bouton de la minicarte), /cheminraid nouveautes (les nouveautés)."
 
 -- Réglages et bouton de la minicarte
 L["MINIMAP_LEFT"] = "Clic gauche : ouvrir ou fermer la fenêtre"
@@ -139,8 +140,9 @@ L["OPT_REMINDER"] = "Rappel en entrant dans un raid s'il manque des consommables
 
 -- 1.1.0
 L["STEP_FORGE"] = "Apporter les composants à Thera Duskwhisper (%s 52.8, 40.4) pour qu'elle forge la clé (quête Secret of the Barrow Deeps, 2e partie)"
-L["PREP_NATURE_RECIPES"] = "Leurs recettes (Alchimie 300) n'ont pas encore de source connue :"
+L["PREP_NATURE_RECIPES"] = "Leurs recettes (Alchimie 300) viennent de la quête A Useful Concoction : Aisarra Nightmeadow, auberge du sommet de l'Éternité au mont Hyjal (71.0, 51.2), Amical avec les Gardiens d'Hyjal. Tu choisis une de ces quatre :"
 L["SOURCE_UNKNOWN"] = "Source pas encore connue"
+L["NATURE_RECIPE_SUB"] = "A Useful Concoction, Amical"
 L["UNCONFIRMED"] = "(pas encore confirmé en jeu)"
 L["TALD_TITLE"] = "Légendaire : %s"
 L["TALD_INTRO"] = "Bâton de soigneur pour Prêtres, Chamans et Druides. Une longue chaîne qui demande des artisans à 300 et ton groupe de raid."

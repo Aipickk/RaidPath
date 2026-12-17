@@ -60,6 +60,7 @@ L["ACCESS_NONE"] = "No attunement: any level 60 character can enter."
 L["HYJAL_TIP"] = "Tip: learn both flight paths of %s before raid night, the summit is a long walk."
 L["WILDKING_QUEST"] = "Quest The Wild King Must Die: kill the Wild King (it now gives a reward)"
 L["WILDKING_REWARD"] = "Finished it before 15 December 2026? Your reward waits at Rix Xizzix, the Lost and Found vendor in %s."
+L["WILDKING_BAG"] = "Reward: %s, a 22-slot bag."
 
 -- Preparation
 L["PREP_TITLE"] = "Preparation"
@@ -123,7 +124,7 @@ L["ALERT_SHARD"] = "New shard of the Brooch of the Wardens: %d / %d."
 L["ALERT_BROOCH"] = "Brooch of the Wardens obtained: the Vord'anaar Prison door is open for you!"
 L["REMINDER_MISSING"] = "Raid reminder: %d consumables of your list are missing (%d items). Type /raidpath list to see them."
 L["RESET_DONE"] = "Window position reset."
-L["HELP"] = "Commands: /raidpath or /cheminraid (show or hide), /raidpath list (what's missing, in chat), /raidpath reset (reset window position), /raidpath minimap (show or hide the minimap button)."
+L["HELP"] = "Commands: /raidpath or /cheminraid (show or hide), /raidpath list (what's missing, in chat), /raidpath reset (reset window position), /raidpath minimap (show or hide the minimap button), /raidpath news (what's new)."
 
 -- Settings and minimap button
 L["MINIMAP_LEFT"] = "Left-click: open or close the window"
@@ -138,8 +139,9 @@ L["OPT_REMINDER"] = "Reminder when entering a raid with consumables missing"
 
 -- 1.1.0
 L["STEP_FORGE"] = "Bring the reagents to Thera Duskwhisper (%s 52.8, 40.4) so she can forge the key (quest Secret of the Barrow Deeps, part 2)"
-L["PREP_NATURE_RECIPES"] = "Their recipes (Alchemy 300) have no known source yet:"
+L["PREP_NATURE_RECIPES"] = "Their recipes (Alchemy 300) come from the quest A Useful Concoction: Aisarra Nightmeadow, inn of the Summit of Eternity in Mount Hyjal (71.0, 51.2), Friendly with the Guardians of Hyjal. You choose one of these four:"
 L["SOURCE_UNKNOWN"] = "Source not known yet"
+L["NATURE_RECIPE_SUB"] = "A Useful Concoction, Friendly"
 L["UNCONFIRMED"] = "(not confirmed in game yet)"
 L["TALD_TITLE"] = "Legendary: %s"
 L["TALD_INTRO"] = "Healer staff for Priests, Shamans and Druids. A long chain that needs crafters with 300 skill and your raid group."

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (2026-12-17)
+
+English:
+- Hyjal Summit, Access card: the reward of The Wild King Must Die is now known and shown: Big Bauble Bag, a 22-slot bag (Wowhead, 16 December 2026).
+- Natural Flasks: their recipes now say where they come from: the quest A Useful Concoction, from Aisarra Nightmeadow in the inn of the Summit of Eternity (71.0, 51.2), Friendly with the Guardians of Hyjal, Alchemy 300, one recipe of your choice.
+- What's new window: after each update, the changes open once at login (never in combat, nothing on a fresh install). "Don't show again" box, and /raidpath news opens it again.
+
+Français :
+- Sommet d'Hyjal, carte Accès : la récompense de The Wild King Must Die est maintenant connue et affichée : Big Bauble Bag, un sac de 22 places (Wowhead, 16 décembre 2026).
+- Flacons naturels : leurs recettes disent maintenant d'où elles viennent : la quête A Useful Concoction, chez Aisarra Nightmeadow dans l'auberge du sommet de l'Éternité (71.0, 51.2), Amical avec les Gardiens d'Hyjal, Alchimie 300, une recette au choix.
+- Fenêtre des nouveautés : après chaque mise à jour, les changements s'ouvrent une fois à la connexion (jamais en combat, rien sur une installation neuve). Case « Ne plus afficher », et /cheminraid nouveautes la rouvre.
+
 ## 1.1.1 (2026-12-16)
 
 English:

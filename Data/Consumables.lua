@@ -107,7 +107,8 @@ ns.RAID_EXTRAS = {
 }
 
 -- The four Natural Flasks: they only work in Mount Hyjal, Hyjal Summit
--- and the Barrow Deeps. Their recipes (Alchemy 300) have no known source
--- on Wowhead yet (12 December 2026).
+-- and the Barrow Deeps. Their recipes (Alchemy 300) come from the quest
+-- A Useful Concoction (96404), Aisarra Nightmeadow, Friendly with the
+-- Guardians of Hyjal: one recipe to choose (Wowhead, 16 December 2026).
 ns.NATURE_FLASKS = { 274273, 274274, 274275, 274276 }
 ns.NATURE_RECIPES = { 274277, 274278, 274279, 274280 }

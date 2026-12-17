@@ -623,7 +623,7 @@ local function PrepCard(raid)
             Line(L["PREP_NATURE_RECIPES"], 11, C.muted, { gap = 4 })
             for i, id in ipairs(ns.NATURE_RECIPES) do
                 local col = (i - 1) % 2
-                ItemRow(id, PAD + col * (w + 10), w, L["SOURCE_UNKNOWN"])
+                ItemRow(id, PAD + col * (w + 10), w, L["NATURE_RECIPE_SUB"])
                 if col == 1 then
                     Y = Y + 22
                 end
@@ -711,6 +711,7 @@ local function RaidPage(raid)
             Gap(4)
             local done = ns.QuestDone(ns.QUEST_WILDKING)
             Check(done, L["WILDKING_QUEST"], { color = C.text })
+            Line(string.format(L["WILDKING_BAG"], ns.ItemName(ns.ITEM_BAUBLE_BAG)), 11, C.text, { gap = 2 })
             Line(string.format(L["WILDKING_REWARD"], ns.ZoneName("bootybay")), 11, C.muted, { gap = 2 })
         end
         EndCard()

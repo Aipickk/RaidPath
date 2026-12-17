@@ -44,6 +44,7 @@ ns.OWL_REP = 1500              -- quest 97267: Watchers reputation per statuette
 -- its reward in the hotfixes of 15 December 2026; players who finished it
 -- before get the reward from Rix Xizzix (Lost and Found) in Booty Bay.
 ns.QUEST_WILDKING = 99602
+ns.ITEM_BAUBLE_BAG = 294110     -- its reward: Big Bauble Bag, 22 slots (Wowhead, 16 December 2026)
 
 -- Zones, as area numbers (C_Map.GetAreaInfo), with fallbacks.
 ns.ZONES = {
